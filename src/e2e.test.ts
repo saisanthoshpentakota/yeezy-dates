@@ -148,4 +148,18 @@ describe('E2E', () => {
       ]),
     );
   });
+
+  it('returns suggestions for relative weekday input using "last"', () => {
+    const input = 'last';
+
+    const suggestions = parseDate(input);
+
+    expect(suggestions).toEqual(
+      expect.arrayContaining([
+        { label: 'last monday', date: expect.any(Date) },
+        { label: 'last wednesday', date: expect.any(Date) },
+        { label: 'last friday', date: expect.any(Date) },
+      ]),
+    );
+  });
 });
